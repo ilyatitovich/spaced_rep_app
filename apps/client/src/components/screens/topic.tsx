@@ -17,7 +17,7 @@ import {
   Screen,
   TopicSettingsScreen
 } from '@/components'
-import { getToday, LEVELS } from '@/lib'
+import { analytics, getToday, LEVELS } from '@/lib'
 import { Topic, Card, type Day } from '@/models'
 import {
   getTopicById,
@@ -220,13 +220,14 @@ export default function TopicScreen({
             {!topic.isArchived && !topic.week[getToday()]?.isDone && (
               <TestButton
                 todayLevels={topic.week[getToday()]!.todayLevels}
-                onClick={() =>
+                onClick={() => {
+                  analytics.testStarted()
                   setSearchParams(prev => {
                     const params = new URLSearchParams(prev)
                     params.set('test', 'true')
                     return params
                   })
-                }
+                }}
               />
             )}
           </div>

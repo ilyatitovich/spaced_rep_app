@@ -10,6 +10,7 @@ import { ErrorFallback } from '@/components'
 import { requestPersistentStorage } from '@/lib/storage-usage'
 import { bootstrapLocalSettings } from './services/settings.service'
 import { hydrateStudyMemory } from './services/study-memory'
+import { analytics } from './lib'
 
 async function bootstrap(): Promise<void> {
   const root = createRoot(document.getElementById('root')!)
@@ -37,6 +38,8 @@ async function bootstrap(): Promise<void> {
   }
 
   void requestPersistentStorage()
+
+  analytics.appOpened()
 
   root.render(
     <StrictMode>

@@ -12,7 +12,13 @@ import {
   Header
 } from '@/components'
 import { useShortcuts } from '@/hooks'
-import { appendSideBlocks, flipRules, getTopScreen, isSideEmpty } from '@/lib'
+import {
+  analytics,
+  appendSideBlocks,
+  flipRules,
+  getTopScreen,
+  isSideEmpty
+} from '@/lib'
 import { Card as CardModel } from '@/models'
 import { createCard } from '@/services'
 import type { CardData, CardHandle, SideBlock, SideName } from '@/types'
@@ -102,6 +108,10 @@ export default function AddCardScreen({
       const latest = currentCardRef.current?.getContent() ?? cardData
       const card = new CardModel(latest, topicId, cardStatus === 'new' ? 1 : 0)
       await createCard(card)
+      analytics.cardCreated({
+        creation_method: 'manual',
+        status: cardStatus
+      })
       onAdd({ level: card.level, card })
       setCardData(createEmptyCardData())
       setIsFlipped(false)

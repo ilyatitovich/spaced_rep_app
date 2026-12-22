@@ -12,6 +12,7 @@ import {
 } from '@/components'
 import { useShortcuts } from '@/hooks'
 import {
+  analytics,
   completeStudyDay,
   flipRules,
   getToday,
@@ -101,6 +102,12 @@ export default function TestScreen({ isOpen, topic }: TestScreenProps) {
       }
 
       await updateCard(graded)
+
+      if (rest.length === 0) {
+        analytics.testCompleted({
+          cards_count: cards.length
+        })
+      }
 
       setIsCorrect(isCorrect)
       setCards(rest)

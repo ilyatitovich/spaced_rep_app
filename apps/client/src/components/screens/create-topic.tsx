@@ -3,7 +3,7 @@ import { useCallback, useState } from 'react'
 import { toast } from 'react-hot-toast'
 
 import { BackButton, Button, Checkbox, Header, Screen } from '@/components'
-import { TITLE_MAX_LENGTH } from '@/lib'
+import { analytics, TITLE_MAX_LENGTH } from '@/lib'
 
 import { createTopic } from '@/services'
 import { getNextUpdateDate, setStartWeek, type Topic } from '@/models'
@@ -55,6 +55,7 @@ export default function CreateTopic({ isOpen, onCreate }: CreateTopicProps) {
       }
 
       await createTopic(topic)
+      analytics.topicCreated()
       onCreate(topic)
       toast.success('Topic created!')
       setTitle('')

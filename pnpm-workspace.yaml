@@ -4,6 +4,7 @@ packages:
 allowBuilds:
   '@prisma/engines': true
   '@sentry/cli': true
+  core-js: true
   esbuild: true
   prisma: true
   spawn-sync: true
